@@ -1,30 +1,24 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import path from "path";
 export default defineNuxtConfig({
+  compatibilityDate: "2026-12-23",
   devtools: { enabled: true },
-  // build: {
-  //   postcss: {
-  //     postcssOptions: {
-  //       plugins: {
-  //         tailwindcss: {},
-  //         autoprefixer: {},
-  //       },
-  //     },
-  //   },
-  // },
+  modules: ["@nuxt/eslint"],
   plugins: ["~/plugins/supabase.ts"],
   typescript: {
     strict: true,
   },
-  vite: {
-    resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "./"),
-      },
+  css: ["@/assets/css/main.css"],
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
     },
   },
-  modules: ["@nuxtjs/tailwindcss"],
-  css: ["@/assets/css/main.css"],
+  eslint: {
+    config: {
+      stylistic: false,
+    },
+  },
   // 本来はKEYの設定はサーバサイドで行うべきですが、今回は簡略化のためにクライアントサイドで設定します。
   runtimeConfig: {
     public: {

@@ -11,8 +11,8 @@ const isLogin = computed(() => !!session.value);
 
 <template>
   <div
-    class="relative h-screen flex justify-center items-center bg-gray-100"
     v-if="!isLogin"
+    class="relative h-screen flex justify-center items-center bg-gray-100"
   >
     <!-- Centered Content -->
     <div class="absolute inset-0 flex justify-center items-center">

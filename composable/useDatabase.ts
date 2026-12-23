@@ -1,6 +1,6 @@
 import { ref, onMounted } from "vue";
-import { Database } from "@/types/schema";
-import { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/schema";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export default function useSupabase() {
   const nuxtApp = useNuxtApp();

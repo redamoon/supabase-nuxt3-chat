@@ -1,37 +1,42 @@
 {
   "name": "nuxt-app",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint:js": "eslint --ext \".ts,.vue\" --ignore-path .gitignore .",
+    "lint:js": "eslint .",
     "lint:prettier": "prettier --check .",
     "lint": "npm run lint:js && npm run lint:prettier",
-    "lint:fix": "prettier --write --list-different . && npm run lint:js --fix"
+    "lint:fix": "prettier --write --list-different . && eslint . --fix"
   },
   "devDependencies": {
-    "@nuxt/devtools": "latest",
-    "@nuxtjs/eslint-config-typescript": "^12.1.0",
-    "@typescript-eslint/eslint-plugin": "^6.7.0",
-    "@typescript-eslint/parser": "^6.7.0",
-    "autoprefixer": "^10.4.15",
-    "eslint": "^8.49.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-prettier": "^5.0.0",
-    "eslint-plugin-vue": "^9.17.0",
-    "nuxt": "^3.7.1",
-    "postcss": "^8.4.29",
-    "prettier": "^3.0.3",
-    "tailwindcss": "^3.3.3",
-    "typescript": "^5.2.2"
+    "@nuxt/devtools": "^4.4.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^22.19.3",
+    "autoprefixer": "^10.4.23",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "nuxt": "^4.7.1",
+    "postcss": "^8.5.6",
+    "prettier": "^3.7.4",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@nuxtjs/tailwindcss": "^6.8.0",
-    "@supabase/supabase-js": "^2.33.2",
-    "dayjs": "^1.11.10",
-    "supabase": "^1.100.1"
+    "@supabase/supabase-js": "^2.90.1",
+    "dayjs": "^1.11.19",
+    "supabase": "^2.70.5"
+  },
+  "overrides": {
+    "postcss": "^8.5.6",
+    "tar": "^8.0.2",
+    "minimatch": "^11.0.8"
   }
 }

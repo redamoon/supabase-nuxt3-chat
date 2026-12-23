@@ -1,4 +1,4 @@
-import { Session, SupabaseClient } from "@supabase/supabase-js";
+import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { onMounted, ref, computed } from "vue";
 
 const useAuth = () => {
