@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Database } from "@/types/schema";
+import type { Database } from "@/types/schema";
 import { ref, onMounted, watch } from "vue";
 import { dateToString } from "@/utils/dateToString";
 
@@ -10,7 +10,7 @@ import useAuth from "@/composable/useAuth";
 const nuxtApp = useNuxtApp();
 const supabase = nuxtApp.$supabase as SupabaseClient;
 
-const scrollAreaRef = ref(null);
+const scrollAreaRef = ref<HTMLElement | null>(null);
 const editingMessageId = ref("");
 const inputText = ref("");
 const messages = ref<Database["public"]["Tables"]["messages"]["Row"][]>([]);
@@ -117,9 +117,9 @@ watch(messages, () => {
       class="flex-grow overflow-y-auto pt-20 pb-20 px-4 bg-gray-100"
     >
       <div
-        class="mt-8"
         v-for="item in messages"
         :key="item.id"
+        class="mt-8"
         :data-my-chat="item.nickName === profileFromGithub.nickName"
       >
         <div
@@ -147,9 +147,9 @@ watch(messages, () => {
                 :alt="item.nickName ? item.nickName : '名無し'"
                 class="w-10 h-10 rounded-full border"
               />
-              <nuxt-img
+              <img
                 v-else
-                src="/noimage.png"
+                :src="'/noimage.png'"
                 alt="no image"
                 class="w-10 h-10 rounded-full border"
               />
@@ -166,9 +166,9 @@ watch(messages, () => {
             </div>
             <div v-else>
               <input
+                v-model="item.message"
                 type="text"
                 class="border border-gray-400 p-2 rounded w-full"
-                v-model="item.message"
                 @blur="onSaveEditedMessage(item.id, item.message as string)"
               />
             </div>
@@ -176,16 +176,16 @@ watch(messages, () => {
               {{ dateToString(item.createdAt, "YYYY/MM/DD HH:mm") }}
             </p>
             <button
+              v-if="item.nickName === profileFromGithub.nickName"
               class="absolute text-[10px] left-0 -bottom-4"
               @click="onMessageDeleted(item.id)"
-              v-if="item.nickName === profileFromGithub.nickName"
             >
               削除
             </button>
             <button
+              v-if="item.nickName === profileFromGithub.nickName"
               class="absolute text-[10px] left-7 -bottom-4"
               @click="onMessageEdited(item.id)"
-              v-if="item.nickName === profileFromGithub.nickName"
             >
               編集
             </button>
@@ -198,12 +198,12 @@ watch(messages, () => {
         <div class="flex justify-between items-center">
           <div class="w-10/12">
             <input
+              v-model="inputText"
               type="text"
               name="message"
-              v-model="inputText"
-              @input="onChangeInputText"
               class="border border-gray-400 w-full p-2 rounded"
               aria-label="新規メッセージを入力"
+              @input="onChangeInputText"
             />
           </div>
           <div class="w-2/12 ml-5">

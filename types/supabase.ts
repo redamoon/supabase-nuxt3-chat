@@ -1,4 +1,4 @@
-export type Database = {
+export type MessageRow = {
   id: string;
   createdAt: string;
   message: string;
